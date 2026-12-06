@@ -39,16 +39,28 @@ export type SessionEventType = NonNullable<
   AgentSession.AgentSessionEvent["event"]["case"]
 >;
 
-export const ALL_SESSION_EVENT_TYPES: SessionEventType[] = [
-  "agentStateChanged",
-  "userStateChanged",
-  "conversationItemAdded",
-  "userInputTranscribed",
-  "functionToolsExecuted",
-  "error",
-  "overlappingSpeech",
-  "sessionUsageUpdated",
-];
+const EVENT_TYPE_LABELS: Record<SessionEventType, string> = {
+  agentStateChanged: "agent state changed",
+  userStateChanged: "user state changed",
+  conversationItemAdded: "conversation item added",
+  userInputTranscribed: "user input transcribed",
+  functionToolsExecuted: "function tools executed",
+  error: "error",
+  overlappingSpeech: "overlapping speech",
+  sessionUsageUpdated: "session usage updated",
+  amdPrediction: "answering machine prediction",
+  eotPrediction: "end of turn prediction",
+  functionToolsStarted: "function tools started",
+  debugMessage: "debug message",
+  toolExecutionUpdated: "tool execution updated",
+  agentFalseInterruption: "agent false interruption",
+};
+
+// Derive the filter options from the exhaustively typed label map so that
+// new protocol event types cannot be added to the labels but omitted here.
+export const ALL_SESSION_EVENT_TYPES = Object.keys(
+  EVENT_TYPE_LABELS,
+) as SessionEventType[];
 
 export function timestampToSeconds(ts: Timestamp | undefined): number {
   if (!ts) return 0;
@@ -76,17 +88,6 @@ export function agentStateLabel(state: AgentSession.AgentState): string {
 export function userStateLabel(state: AgentSession.UserState): string {
   return USER_STATE_LABELS[state] ?? "unknown";
 }
-
-const EVENT_TYPE_LABELS: Record<SessionEventType, string> = {
-  agentStateChanged: "agent state changed",
-  userStateChanged: "user state changed",
-  conversationItemAdded: "conversation item added",
-  userInputTranscribed: "user input transcribed",
-  functionToolsExecuted: "function tools executed",
-  error: "error",
-  overlappingSpeech: "overlapping speech",
-  sessionUsageUpdated: "session usage updated",
-};
 
 export function eventTypeLabel(eventCase: SessionEventType): string {
   return EVENT_TYPE_LABELS[eventCase];

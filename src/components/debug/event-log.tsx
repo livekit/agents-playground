@@ -42,6 +42,21 @@ const TYPE_FILTER_STYLE: Record<
     background: "rgba(148, 163, 184, 0.16)",
     color: "#94A3B8",
   },
+  amdPrediction: { background: "rgba(245, 158, 11, 0.16)", color: "#FBBF24" },
+  eotPrediction: { background: "rgba(6, 182, 212, 0.16)", color: "#22D3EE" },
+  functionToolsStarted: {
+    background: "rgba(139, 92, 246, 0.16)",
+    color: "#A78BFA",
+  },
+  debugMessage: { background: "rgba(148, 163, 184, 0.16)", color: "#94A3B8" },
+  toolExecutionUpdated: {
+    background: "rgba(139, 92, 246, 0.16)",
+    color: "#A78BFA",
+  },
+  agentFalseInterruption: {
+    background: "rgba(245, 158, 11, 0.16)",
+    color: "#FBBF24",
+  },
 };
 
 const CONTROL_BUTTON_CLASS =
